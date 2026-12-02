@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ouroboros stores tools, skills, and memories in one pool, and decides when each asset is written, revised, or retired. Evolution raises results on five public benchmarks.">
-<title>Ouroboros — When to Write, Revise, and Retire</title>
+<meta name="description" content="Ouroboros keeps an agent's tools, skills, and memories in one managed pool — and decides when each is written, revised, or retired. Higher scores on five benchmarks, with a pool one-fifth the size.">
+<title>Ouroboros</title>
 <link rel="icon" href="assets/ouroboros.png">
 <style>
 @font-face{ font-family:"Inter"; font-style:normal; font-weight:400; font-display:swap; src:url("assets/fonts/Inter-Regular.woff2") format("woff2"); }
@@ -14,369 +14,252 @@
 </style>
 <style>
 :root{
-  --bg:#f4f6f5;
-  --bg-2:#e7eeea;
-  --ink:#12211c;
-  --ink-soft:#3d524a;
-  --muted:#6b7d75;
-  --line:#d5dfd9;
+  --bg:#ffffff;
+  --bg-soft:#f5f8f6;
+  --ink:#0f1d18;
+  --ink-soft:#44564e;
+  --muted:#71837b;
+  --line:#e3eae6;
+  --line-soft:#eef3f0;
   --card:#ffffff;
   --card-2:#f7faf8;
-  --shadow:0 1px 2px rgba(18,33,28,.04), 0 12px 32px rgba(18,33,28,.06);
+  --shadow:0 1px 2px rgba(15,29,24,.04), 0 10px 30px rgba(15,29,24,.05);
+  --shadow-lg:0 2px 6px rgba(15,29,24,.05), 0 24px 60px rgba(15,29,24,.09);
+
+  --brand:#12916a;
+  --brand-ink:#0b6b4e;
+  --brand-wash:#e7f4ee;
+  --amber:#b26a00;
+  --amber-wash:#f8efdd;
 
   --worker:#2a78d6;
-  --worker-bg:#eaf2fb;
-  --judge:#c98500;
-  --judge-bg:#fbf3df;
-  --manager:#1baf7a;
-  --manager-bg:#e5f6ee;
+  --judge:#b26a00;
+  --manager:#12916a;
 
-  --mem:#2a78d6;
-  --skill:#eb6834;
-  --tool:#1baf7a;
-  --base:#9aa9b8;
+  --base:#aab7b0;
+  --good:#0b6b4e;
 
-  --good:#0a7a42;
-  --good-bg:#e5f4ec;
-  --bad:#b42318;
-  --bad-bg:#fdecea;
-
-  --nav-bg:rgba(244,246,245,.9);
-  --code-bg:#10201b;
+  --nav-bg:rgba(255,255,255,.82);
+  --code-bg:#0c1a15;
   --code-ink:#d7e6df;
-  --hero-wash:linear-gradient(180deg,#e9f3ee 0%, var(--bg) 72%);
+  --hero-wash:radial-gradient(1200px 520px at 50% -140px, #e7f4ee 0%, rgba(231,244,238,0) 70%);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0e1512;
-    --bg-2:#16201c;
-    --ink:#e8f0ec;
-    --ink-soft:#b7c7bf;
-    --muted:#8ea099;
-    --line:#24332c;
-    --card:#16201c;
-    --card-2:#1c2923;
-    --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.35);
+    --bg:#0c1210;
+    --bg-soft:#111a16;
+    --ink:#e9f1ed;
+    --ink-soft:#b4c4bc;
+    --muted:#8a9c94;
+    --line:#203029;
+    --line-soft:#1a2822;
+    --card:#131d19;
+    --card-2:#18231e;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.32);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.35), 0 28px 64px rgba(0,0,0,.45);
+    --brand:#20a074;
+    --brand-ink:#53c79c;
+    --brand-wash:#0f3326;
+    --amber:#bf8129;
+    --amber-wash:#30240e;
     --worker:#5b9be8;
-    --worker-bg:#16304d;
-    --judge:#e0a43a;
-    --judge-bg:#3a2c0e;
-    --manager:#34c48d;
-    --manager-bg:#0e3326;
-    --mem:#5b9be8;
-    --skill:#f08a5d;
-    --tool:#34c48d;
-    --base:#7d8e97;
-    --good:#6dca96;
-    --good-bg:#123326;
-    --bad:#f0a39c;
-    --bad-bg:#3a1c1a;
-    --nav-bg:rgba(14,21,18,.88);
-    --code-bg:#0a1210;
+    --judge:#d79a3a;
+    --manager:#20a074;
+    --base:#6f8179;
+    --good:#53c79c;
+    --nav-bg:rgba(12,18,16,.82);
+    --code-bg:#09110e;
     --code-ink:#d7e6df;
-    --hero-wash:linear-gradient(180deg,#12241d 0%, var(--bg) 72%);
+    --hero-wash:radial-gradient(1200px 520px at 50% -160px, #10281f 0%, rgba(16,40,31,0) 70%);
   }
 }
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
 body{
   margin:0;
-  font-family:"Inter", "Segoe UI", system-ui, sans-serif;
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
   color:var(--ink);
   background:var(--bg);
-  font-size:18px;
-  line-height:1.65;
+  font-size:17px;
+  line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 img{ max-width:100%; display:block; }
 a{ color:inherit; }
-button, input, select{ font-family:inherit; }
+button,input,select{ font-family:inherit; }
+.mono{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
 
-.sans{ font-family:"Inter", "Segoe UI", system-ui, sans-serif; }
-.mono{ font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-
-.wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
-.wrap-n{ max-width:760px; margin:0 auto; padding:0 28px; }
+.wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
 
 /* nav */
 nav{
   position:sticky; top:0; z-index:40;
   background:var(--nav-bg);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--line-soft);
 }
-nav .in{
-  max-width:1120px; margin:0 auto; padding:12px 28px;
-  display:flex; align-items:center; gap:18px;
-}
-nav .brand{
-  display:flex; align-items:center; gap:10px;
-  text-decoration:none; font-weight:650; letter-spacing:-.01em; font-size:16px;
-}
-nav .brand img{ width:28px; height:28px; object-fit:contain; border-radius:6px; }
-nav .links{ margin-left:auto; display:flex; gap:22px; font-size:14.5px; font-weight:560; }
-nav .links a{ text-decoration:none; color:var(--ink-soft); }
-nav .links a:hover{ color:var(--ink); }
-nav .cta{
-  text-decoration:none; font-size:14px; font-weight:650;
-  background:var(--ink); color:var(--bg);
-  padding:8px 14px; border-radius:999px;
-}
-@media (max-width:820px){
-  nav .links{ display:none; }
-}
+nav .in{ max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:18px; }
+nav .brand{ display:flex; align-items:center; gap:9px; text-decoration:none; font-weight:700; letter-spacing:-.01em; font-size:16px; }
+nav .brand img{ width:26px; height:26px; object-fit:contain; }
+nav .links{ margin-left:auto; display:flex; gap:26px; font-size:14px; font-weight:500; }
+nav .links a{ text-decoration:none; color:var(--ink-soft); transition:color .15s; }
+nav .links a:hover{ color:var(--brand-ink); }
+nav .cta{ text-decoration:none; font-size:13.5px; font-weight:650; background:var(--ink); color:var(--bg); padding:8px 15px; border-radius:999px; transition:transform .15s; }
+nav .cta:hover{ transform:translateY(-1px); }
+@media (max-width:860px){ nav .links{ display:none; } }
 
 /* hero */
-.hero{
-  background:var(--hero-wash);
-  padding:72px 0 56px;
-  border-bottom:1px solid var(--line);
-}
-.kicker{
-  font-size:13px; font-weight:650; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--manager);
-  margin:0 0 16px;
-}
-h1{
-  font-family:"Inter", "Segoe UI", system-ui, sans-serif;
-  font-weight:620; font-size:clamp(36px, 5vw, 62px);
-  line-height:1.08; letter-spacing:-.02em; margin:0 0 18px;
-}
-.lede{
-  font-size:20px; color:var(--ink-soft); max-width:680px; margin:0 0 28px;
-}
-.hero-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:36px; }
-.btn{
+.hero{ background:var(--hero-wash); padding:92px 0 64px; text-align:center; }
+.pill{
   display:inline-flex; align-items:center; gap:8px;
-  text-decoration:none; font-weight:650; font-size:15px;
-  padding:11px 18px; border-radius:999px; border:1px solid transparent;
+  font-size:12.5px; font-weight:650; letter-spacing:.02em;
+  color:var(--brand-ink); background:var(--brand-wash);
+  border:1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  padding:6px 14px; border-radius:999px; margin:0 0 26px;
 }
-.btn-primary{ background:var(--ink); color:var(--bg); }
-.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
-.btn:hover{ transform:translateY(-1px); }
-.orgs{
-  display:flex; align-items:center; gap:16px; margin-left:8px;
-  color:var(--muted); font-size:13px; font-weight:600;
-}
-.orgs img{ height:28px; width:auto; object-fit:contain; }
-.orgs .ru{ height:36px; }
-.orgs span{ width:1px; height:22px; background:var(--line); }
+h1{ font-weight:680; font-size:clamp(40px,6vw,68px); line-height:1.04; letter-spacing:-.03em; margin:0 auto 20px; max-width:14ch; }
+.lede{ font-size:20px; color:var(--ink-soft); max-width:600px; margin:0 auto 32px; }
+.hero-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; margin-bottom:40px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:650; font-size:15px; padding:12px 22px; border-radius:999px; border:1px solid transparent; transition:transform .15s, box-shadow .15s; }
+.btn-primary{ background:var(--brand); color:#fff; box-shadow:0 8px 22px color-mix(in srgb, var(--brand) 32%, transparent); }
+.btn-primary:hover{ transform:translateY(-2px); }
+.btn-ghost{ background:var(--card); color:var(--ink); border-color:var(--line); }
+.btn-ghost:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+.orgs{ display:flex; align-items:center; justify-content:center; gap:18px; color:var(--muted); font-size:13px; font-weight:600; }
+.orgs img{ height:26px; width:auto; object-fit:contain; opacity:.9; }
+.orgs .ru{ height:32px; }
+.orgs span{ width:1px; height:20px; background:var(--line); }
 
-.stat-row{
-  display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;
-}
-.stat{
-  background:var(--card); border:1px solid var(--line); border-radius:14px;
-  padding:16px 18px; box-shadow:var(--shadow);
-}
-.stat b{
-  display:block; font-family:"Source Serif 4", Georgia, serif;
-  font-size:28px; font-weight:620; letter-spacing:-.02em; line-height:1.1;
-}
-.stat span{ display:block; margin-top:4px; color:var(--muted); font-size:13px; font-weight:560; }
-@media (max-width:760px){
-  .stat-row{ grid-template-columns:1fr 1fr; }
-  .orgs{ margin-left:0; width:100%; }
-}
+/* trust band */
+.band{ border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); background:var(--bg-soft); }
+.band .in{ max-width:1080px; margin:0 auto; padding:26px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+.band b{ display:block; font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1; color:var(--brand-ink); }
+.band span{ display:block; margin-top:7px; color:var(--muted); font-size:13px; font-weight:500; line-height:1.4; }
+@media (max-width:760px){ .band .in{ grid-template-columns:1fr 1fr; gap:22px 16px; } }
 
-section{ padding:72px 0; }
-section h2{
-  font-family:"Inter", "Segoe UI", system-ui, sans-serif;
-  font-weight:620; font-size:clamp(28px, 3vw, 40px);
-  letter-spacing:-.02em; line-height:1.15; margin:0 0 12px;
-}
-.sec-lead{ color:var(--ink-soft); max-width:680px; margin:0 0 28px; font-size:18px; }
-.eyebrow{
-  font-size:12.5px; font-weight:700; letter-spacing:.13em;
-  text-transform:uppercase; color:var(--muted); margin:0 0 10px;
-}
+/* sections */
+section{ padding:88px 0; }
+.sec-head{ max-width:620px; margin:0 0 40px; }
+.sec-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+.eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--brand-ink); margin:0 0 12px; }
+h2{ font-weight:680; font-size:clamp(28px,3.4vw,40px); letter-spacing:-.025em; line-height:1.12; margin:0 0 14px; }
+.sec-lead{ color:var(--ink-soft); font-size:18px; margin:0; }
 
 /* video */
-.video-frame{
-  background:#07110e; border-radius:18px; overflow:hidden;
-  border:1px solid var(--line); box-shadow:var(--shadow);
-}
-.video-frame video{ width:100%; display:block; background:#07110e; max-height:640px; }
-.chapters{
-  display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;
-}
-.chapters button{
-  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
-  border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer;
-}
-.chapters button:hover, .chapters button.on{ color:var(--ink); border-color:var(--ink); }
+.video-frame{ background:#07110e; border-radius:20px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-lg); }
+.video-frame video{ width:100%; display:block; background:#07110e; max-height:620px; }
+.chapters{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; justify-content:center; }
+.chapters button{ border:1px solid var(--line); background:var(--card); color:var(--ink-soft); border-radius:999px; padding:7px 14px; font-size:13px; font-weight:600; cursor:pointer; transition:all .15s; }
+.chapters button:hover, .chapters button.on{ color:#fff; background:var(--brand); border-color:var(--brand); }
 
 /* roles */
-.roles{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
-.role{
-  background:var(--card); border:1px solid var(--line); border-radius:16px;
-  padding:22px 20px 18px; box-shadow:var(--shadow);
-}
-.role .who{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
-.role img{
-  width:54px; height:54px; object-fit:contain; border-radius:12px;
-  background:var(--card-2); padding:4px;
-}
-.role h3{ margin:0; font-size:22px; font-family:"Source Serif 4", Georgia, serif; font-weight:620; }
-.role .job{ font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.roles{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.role{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 24px; box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s; }
+.role:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.role .who{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.role img{ width:48px; height:48px; object-fit:contain; border-radius:12px; background:var(--card-2); padding:6px; border:1px solid var(--line-soft); }
+.role h3{ margin:0; font-size:21px; font-weight:680; letter-spacing:-.01em; }
+.role .job{ font-size:11.5px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
 .role.worker .job{ color:var(--worker); }
 .role.judge .job{ color:var(--judge); }
 .role.manager .job{ color:var(--manager); }
-.role p{ margin:0 0 10px; color:var(--ink-soft); font-size:16px; }
-.role ul{ margin:0; padding-left:18px; color:var(--ink); font-size:15.5px; }
-.role li{ margin:4px 0; }
-.note{
-  margin-top:16px; font-size:15px; color:var(--ink-soft);
-  border-left:3px solid var(--manager); padding-left:14px;
-}
+.role p{ margin:0; color:var(--ink-soft); font-size:15.5px; }
+.role .tag{ display:inline-block; margin-top:16px; font-size:12.5px; font-weight:650; padding:4px 11px; border-radius:999px; }
+.role.worker .tag{ color:var(--worker); background:color-mix(in srgb,var(--worker) 12%,transparent); }
+.role.judge .tag{ color:var(--judge); background:var(--amber-wash); }
+.role.manager .tag{ color:var(--manager); background:var(--brand-wash); }
+.note{ margin-top:22px; font-size:15px; color:var(--ink-soft); background:var(--bg-soft); border-left:3px solid var(--brand); padding:14px 18px; border-radius:0 12px 12px 0; }
 @media (max-width:860px){ .roles{ grid-template-columns:1fr; } }
 
-/* assets */
-.forms{ display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:start; }
-.form-list{ display:flex; flex-direction:column; gap:10px; }
-.form{
-  display:grid; grid-template-columns:88px 1fr; gap:14px;
-  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px;
-}
-.form .tag{
-  font-size:12px; font-weight:750; letter-spacing:.08em; text-transform:uppercase;
-  align-self:start; padding:4px 0;
-}
-.form h3{ margin:0 0 4px; font-size:18px; font-family:"Source Serif 4", Georgia, serif; }
-.form p{ margin:0; color:var(--ink-soft); font-size:15.5px; }
-.ladder{
-  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 8px;
-}
-.ladder h3{ margin:0 0 6px; font-size:16px; font-family:"Source Sans 3", sans-serif; font-weight:700; }
-.ladder .sub{ color:var(--muted); font-size:13.5px; margin:0 0 12px; }
-.step{
-  display:flex; gap:12px; align-items:flex-start; padding:10px 0;
-  border-top:1px solid var(--line);
-}
-.step b{ font-size:14px; min-width:72px; }
-.step span{ color:var(--ink-soft); font-size:14.5px; }
+/* pool forms */
+.forms{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.form{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow); }
+.form .tag{ font-size:11.5px; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
+.form h3{ margin:8px 0 6px; font-size:18px; font-weight:650; letter-spacing:-.01em; }
+.form p{ margin:0; color:var(--ink-soft); font-size:15px; }
 @media (max-width:860px){ .forms{ grid-template-columns:1fr; } }
 
-/* theory */
-.loss{
-  font-family:ui-monospace, Menlo, Consolas, monospace;
-  font-size:14.5px; line-height:1.7;
-  background:var(--code-bg); color:var(--code-ink);
-  border-radius:14px; padding:18px 20px; overflow-x:auto;
-  margin:0 0 18px;
-}
-.loss .dim{ color:#8ea99c; }
-.gaps{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.gap{
-  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 8px;
-}
-.gap h3{ margin:0 0 8px; font-size:15px; letter-spacing:.04em; text-transform:uppercase; font-family:"Source Sans 3", sans-serif; }
-.gap dl{ margin:0; }
-.gap dt{ font-family:ui-monospace, Menlo, Consolas, monospace; font-size:13.5px; font-weight:600; }
-.gap dd{ margin:0 0 10px; color:var(--ink-soft); font-size:15px; }
-@media (max-width:760px){ .gaps{ grid-template-columns:1fr; } }
-
 /* charts */
-.chart-card{
-  background:var(--card); border:1px solid var(--line); border-radius:16px;
-  padding:18px 18px 14px; box-shadow:var(--shadow); margin:18px 0;
-}
-.chart-card h3{ margin:0; font-size:18px; font-family:"Source Serif 4", Georgia, serif; }
-.chart-card .cap{ color:var(--muted); font-size:13.5px; margin:4px 0 12px; }
-.chart-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.toggle{
-  border:1px solid var(--line); background:var(--card-2); color:var(--ink-soft);
-  border-radius:999px; padding:5px 10px; font-size:12.5px; font-weight:650; cursor:pointer;
-}
-.legend{ display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--ink-soft); margin:0 0 8px; }
-.legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.chart-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:var(--shadow); margin:0 0 18px; }
+.chart-card h3{ margin:0; font-size:18px; font-weight:650; letter-spacing:-.01em; }
+.chart-card .cap{ color:var(--muted); font-size:14px; margin:6px 0 16px; max-width:70ch; }
+.chart-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.toggle{ border:1px solid var(--line); background:var(--card-2); color:var(--ink-soft); border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:650; cursor:pointer; white-space:nowrap; transition:all .15s; }
+.toggle:hover{ color:var(--ink); border-color:var(--ink-soft); }
+.legend{ display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ink-soft); margin:0 0 14px; }
+.legend i{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
 svg.chart{ width:100%; height:auto; display:block; overflow:visible; }
-.tip{
-  position:fixed; z-index:60; pointer-events:none; display:none;
-  background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45;
-  padding:8px 10px; border-radius:8px; max-width:240px;
-  font-family:"Source Sans 3", sans-serif;
-}
+.tip{ position:fixed; z-index:60; pointer-events:none; display:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:9px 11px; border-radius:9px; max-width:240px; box-shadow:0 8px 24px rgba(0,0,0,.2); }
 .tip b{ font-weight:700; }
-table.data{
-  width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums;
-  font-family:"Source Sans 3", sans-serif;
-}
-table.data th, table.data td{
-  text-align:right; padding:7px 8px; border-bottom:1px solid var(--line); font-weight:500;
-}
-table.data th:first-child, table.data td:first-child{ text-align:left; font-weight:620; }
-table.data th{ color:var(--muted); font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:700; }
-table.data tr.win td{ background:var(--good-bg); }
+table.data{ width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }
+table.data th, table.data td{ text-align:right; padding:9px 10px; border-bottom:1px solid var(--line-soft); font-weight:500; }
+table.data th:first-child, table.data td:first-child{ text-align:left; font-weight:650; }
+table.data th{ color:var(--muted); font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; font-weight:700; }
+table.data tr.win td{ background:var(--brand-wash); }
 .scroll{ overflow-x:auto; }
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:860px){ .grid-2{ grid-template-columns:1fr; } }
 
-.bars{ display:flex; flex-direction:column; gap:9px; }
-.bar-row{ display:grid; grid-template-columns:148px 1fr 64px; gap:10px; align-items:center; font-size:14px; }
-.bar-row .name{ color:var(--ink-soft); font-family:"Source Sans 3", sans-serif; font-weight:600; }
-.track{ height:16px; background:var(--bg-2); border-radius:4px; position:relative; }
-.track .fill{ height:16px; border-radius:4px 4px 4px 4px; }
-.track .fill.sq{ border-radius:4px 0 0 4px; }
-.bar-row .val{ font-variant-numeric:tabular-nums; font-family:"Source Sans 3", sans-serif; font-weight:650; text-align:right; }
-.pair{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-@media (max-width:760px){
-  .pair{ grid-template-columns:1fr; }
-  .bar-row{ grid-template-columns:110px 1fr 52px; }
-}
+.bars{ display:flex; flex-direction:column; gap:10px; }
+.bar-row{ display:grid; grid-template-columns:132px 1fr 52px; gap:12px; align-items:center; font-size:14px; }
+.bar-row .name{ color:var(--ink-soft); font-weight:550; }
+.track{ height:18px; background:var(--bg-soft); border-radius:5px; position:relative; overflow:hidden; }
+.track .fill{ height:18px; border-radius:5px; }
+.bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; text-align:right; }
+@media (max-width:760px){ .bar-row{ grid-template-columns:96px 1fr 46px; } }
 
-/* case */
-.case{
-  display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;
-}
-.case article{
-  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;
-}
-.case .n{
-  font-size:12px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px;
-}
-.case h3{ margin:0 0 8px; font-size:17px; font-family:"Source Serif 4", Georgia, serif; }
-.case p{ margin:0; color:var(--ink-soft); font-size:15px; }
-.case code{ font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.92em; }
-@media (max-width:860px){ .case{ grid-template-columns:1fr; } }
+/* governance side-by-side */
+.gov-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:stretch; }
+.gov-grid .chart-card{ margin:0; }
+.metric{ padding:4px 0 2px; }
+.metric + .metric{ margin-top:22px; border-top:1px solid var(--line-soft); padding-top:20px; }
+.metric .mh{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+.metric .mh b{ font-size:14.5px; font-weight:650; }
+.metric .mh .delta{ font-size:12.5px; font-weight:700; }
+.metric .delta.down{ color:var(--good); }
+.metric .delta.flat{ color:var(--muted); }
+.gbar{ display:grid; grid-template-columns:62px 1fr 48px; gap:10px; align-items:center; font-size:13px; margin:6px 0; }
+.gbar .k{ color:var(--muted); font-weight:550; }
+.gbar .t{ height:16px; background:var(--bg-soft); border-radius:5px; overflow:hidden; }
+.gbar .t .f{ height:16px; border-radius:5px; }
+.gbar .v{ font-variant-numeric:tabular-nums; font-weight:700; text-align:right; }
+@media (max-width:860px){ .gov-grid{ grid-template-columns:1fr; } }
 
 /* code */
-pre{
-  background:var(--code-bg); color:var(--code-ink);
-  border-radius:14px; padding:16px 18px; overflow-x:auto;
-  font-family:ui-monospace, Menlo, Consolas, monospace; font-size:13.5px; line-height:1.6;
-  margin:0;
-}
-.cols-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.card{
-  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 8px;
-}
-.card h3{ margin:0 0 8px; font-size:18px; font-family:"Source Serif 4", Georgia, serif; }
-.card li{ margin:6px 0; color:var(--ink-soft); font-size:15.5px; }
-.card code{ font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.9em; color:var(--ink); }
-@media (max-width:860px){ .cols-2{ grid-template-columns:1fr; } }
+pre{ background:var(--code-bg); color:var(--code-ink); border-radius:16px; padding:20px 22px; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.65; margin:0; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow); }
+.card h3{ margin:0 0 12px; font-size:18px; font-weight:650; }
+.card li{ margin:7px 0; color:var(--ink-soft); font-size:15px; }
+.card code, pre code{ font-family:ui-monospace,Menlo,Consolas,monospace; }
+.card code{ color:var(--ink); background:var(--bg-soft); padding:1px 6px; border-radius:5px; font-size:.9em; }
 
-footer{
-  border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted); font-size:14.5px;
-}
+/* cta band */
+.final{ background:var(--brand); color:#fff; border-radius:24px; padding:56px 32px; text-align:center; box-shadow:var(--shadow-lg); }
+.final h2{ color:#fff; margin-bottom:12px; }
+.final p{ color:rgba(255,255,255,.88); font-size:18px; max-width:520px; margin:0 auto 28px; }
+.final .btn-primary{ background:#fff; color:var(--brand-ink); box-shadow:none; }
+.final .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
+
+footer{ padding:40px 0 56px; color:var(--muted); font-size:14px; border-top:1px solid var(--line-soft); margin-top:24px; }
 footer .in{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:center; }
-footer a{ color:var(--ink-soft); }
-.authors{ margin-top:8px; font-size:14.5px; color:var(--ink-soft); }
-.authors b{ color:var(--ink); font-weight:650; }
+footer a{ color:var(--ink-soft); text-decoration:none; }
+footer a:hover{ color:var(--brand-ink); }
+.authors{ margin-top:6px; font-size:13.5px; color:var(--muted); max-width:70ch; }
 
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
 </head>
-<body>
+<body data-palette="#12916a,#b26a00">
 
-<nav class="sans">
+<nav>
   <div class="in">
     <a class="brand" href="#top"><img src="assets/ouroboros.png" alt="">Ouroboros</a>
     <div class="links">
-      <a href="#video">Video</a>
-      <a href="#roles">Roles</a>
+      <a href="#how">How it works</a>
       <a href="#results">Results</a>
-      <a href="#governance">Governance</a>
-      <a href="#theory">Theory</a>
-      <a href="#code">Code</a>
+      <a href="#governance">The pool</a>
+      <a href="#code">Run it</a>
     </div>
     <a class="cta" href="https://github.com/EtaYang10th/Ouroboros">GitHub</a>
   </div>
@@ -384,327 +267,197 @@ footer a{ color:var(--ink-soft); }
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="kicker sans">Rutgers University · ByteDance</p>
-    <h1>When to write, revise,<br>and retire.</h1>
-    <p class="lede">Ouroboros keeps tools, skills, and memories in one pool. Three roles share it. Only one of them is allowed to change it. The pool stays small, and later tasks get better.</p>
-    <div class="hero-row sans">
-      <a class="btn btn-primary" href="assets/paper/ouroboros-asset-lifecycle.pdf">Read the paper</a>
-      <a class="btn btn-ghost" href="https://github.com/EtaYang10th/Ouroboros">View the code</a>
-      <a class="btn btn-ghost" href="#video">Watch 1:40</a>
-      <div class="orgs">
-        <img class="ru" src="assets/Rutgers-University-logo.png" alt="Rutgers University">
-        <span></span>
-        <img src="assets/ByteDance-logo.png" alt="ByteDance">
-      </div>
+    <span class="pill"><img src="assets/ouroboros.png" alt="" style="width:16px;height:16px">Rutgers University · ByteDance</span>
+    <h1>Agents that keep what works.</h1>
+    <p class="lede">Ouroboros stores an agent's tools, skills, and memories in one managed pool — and decides when each one is written, revised, or retired. Later tasks get better, and the pool stays small.</p>
+    <div class="hero-row">
+      <a class="btn btn-primary" href="#code">Get started</a>
+      <a class="btn btn-ghost" href="#video">▶ Watch the 1:40 demo</a>
     </div>
-    <div class="stat-row sans">
-      <div class="stat"><b>+11.4 pt</b><span>ScienceWorld, 83.9 → 95.3</span></div>
-      <div class="stat"><b>+10.9 pt</b><span>SkillFlow, 58.4 → 69.3</span></div>
-      <div class="stat"><b>1 / 5</b><span>AppWorld pool size, with higher completion</span></div>
-      <div class="stat"><b>5</b><span>benchmarks, paired gains in every case</span></div>
+    <div class="orgs">
+      <img class="ru" src="assets/Rutgers-University-logo.png" alt="Rutgers University">
+      <span></span>
+      <img src="assets/ByteDance-logo.png" alt="ByteDance">
     </div>
-    <p class="authors sans">Yang Zhou, Chao Feng, Can Jin, Zihan Dong, Yuhan Xia, Joy Guo, Jing Zhu, Dimitris N. Metaxas, and Shaoyang Li. Corresponding authors: Metaxas and Li.</p>
   </div>
 </header>
 
+<div class="band">
+  <div class="in">
+    <div><b>+11.4</b><span>points on ScienceWorld<br>83.9 → 95.3</span></div>
+    <div><b>+10.9</b><span>points on SkillFlow<br>58.4 → 69.3</span></div>
+    <div><b>⅕</b><span>the pool size<br>vs. write-only growth</span></div>
+    <div><b>5 / 5</b><span>benchmarks improved<br>with evolution on</span></div>
+  </div>
+</div>
+
 <section id="video">
   <div class="wrap">
-    <p class="eyebrow sans">The loop, in one minute forty</p>
-    <h2>A run that writes, then corrects itself.</h2>
-    <p class="sec-lead">The film follows one AppWorld task: a memory names an API that does not exist, the Worker recovers, the Judge specifies the fix, and the Manager writes it back under the same memory id.</p>
+    <div class="sec-head center">
+      <p class="eyebrow">See it in 100 seconds</p>
+      <h2>A run that corrects its own memory.</h2>
+      <p class="sec-lead">One real task: a saved memory names an API that doesn't exist, the agent recovers, and the fix is written back under the same memory — so the next task never hits it.</p>
+    </div>
     <div class="video-frame">
       <video id="promo" controls preload="metadata" poster="assets/media/poster.jpg" playsinline>
         <source src="assets/media/ouroboros_promo_en.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="chapters sans" id="chapters">
-      <button data-t="5">01 The loop</button>
-      <button data-t="17">02 One real run</button>
-      <button data-t="49">03 Reuse</button>
-      <button data-t="59">04 Governance</button>
-      <button data-t="71">05 Theory</button>
-      <button data-t="82">06 Results</button>
+    <div class="chapters" id="chapters">
+      <button data-t="5">The loop</button>
+      <button data-t="17">One real run</button>
+      <button data-t="49">Reuse</button>
+      <button data-t="59">Governance</button>
+      <button data-t="82">Results</button>
     </div>
   </div>
 </section>
 
-<section id="roles" style="padding-top:24px">
+<section id="how" style="padding-top:24px">
   <div class="wrap">
-    <p class="eyebrow sans">Architecture</p>
-    <h2>Three roles, one pool, one writer.</h2>
-    <p class="sec-lead">The Worker never edits the pool. The Judge never edits the pool. Every write, revision, merge, and retirement goes through the Manager, so the history of an asset is auditable.</p>
-    <div class="roles sans">
+    <div class="sec-head center">
+      <p class="eyebrow">How it works</p>
+      <h2>Three roles. One pool. One writer.</h2>
+      <p class="sec-lead">The agent does the work, a reviewer grades it, and a manager is the only one allowed to change what the agent remembers — so every edit is deliberate and traceable.</p>
+    </div>
+    <div class="roles">
       <article class="role worker">
         <div class="who">
           <img src="assets/worker.png" alt="">
           <div><div class="job">Executes</div><h3>Worker</h3></div>
         </div>
-        <p>Plans the task as layers of subtasks and runs a think–act–observe loop on the assets it was given.</p>
-        <ul>
-          <li>Parallel subtasks inside a layer, then a decision on the next layer.</li>
-          <li>Can request a subtask-specific delivery under the same budget.</li>
-          <li>Runs alone, with the Judge and Manager off, for frozen evaluation.</li>
-        </ul>
+        <p>Breaks the task into subtasks and runs a think–act–observe loop using the tools, skills, and memories it was handed. It never edits the pool.</p>
+        <span class="tag">Does the work</span>
       </article>
       <article class="role judge">
         <div class="who">
           <img src="assets/judger.png" alt="">
           <div><div class="job">Assesses</div><h3>Judge</h3></div>
         </div>
-        <p>Two outputs, and they do not mix. The Worker never sees the contribution labels.</p>
-        <ul>
-          <li>A ground-truth-blind verdict on the subtask, for the next planning layer.</li>
-          <li>A useful, harmful, or neutral label on each delivered asset, with trace evidence, for the Manager only.</li>
-        </ul>
+        <p>Grades the result and labels each asset the agent used as useful, harmful, or neutral — with evidence from the trace. It never edits the pool either.</p>
+        <span class="tag">Grades the work</span>
       </article>
       <article class="role manager">
         <div class="who">
           <img src="assets/manager.png" alt="">
           <div><div class="job">Evolves</div><h3>Manager</h3></div>
         </div>
-        <p>The only writer. It delivers assets before a task, then distills, amends, and governs after it.</p>
-        <ul>
-          <li>Writes memories from lessons, skills from trajectories, tools from code that passes a sandbox.</li>
-          <li>Keeps, narrows, or retires by label record. Merges pairs above cosine threshold τ.</li>
-          <li>Amends with a structured edit. A base asset is never touched.</li>
-        </ul>
+        <p>The only writer. It saves new lessons, revises assets that misfire, and retires or merges duplicates — guided entirely by the Judge's labels.</p>
+        <span class="tag">Keeps the pool clean</span>
       </article>
     </div>
-    <p class="note">A change to a human-provided asset is applied to an evolved copy that carries its own useful and harmful counts. If validation fails, the previous version stays active.</p>
+    <p class="note"><b>Safe by design.</b> A human-provided asset is never overwritten — edits land on a copy that tracks its own record. If an update fails validation, the previous version stays live.</p>
   </div>
 </section>
 
-<section id="assets" style="padding-top:10px">
-  <div class="wrap">
+<section id="pool" class="band" style="padding:72px 0">
+  <div class="wrap" style="padding:0 24px">
+    <div class="sec-head center">
+      <p class="eyebrow">What the pool holds</p>
+      <h2>Three kinds of memory, one record.</h2>
+      <p class="sec-lead">Every asset carries its own history — where it came from, how often it was delivered, and how often it helped — so the Manager can decide its fate on evidence.</p>
+    </div>
     <div class="forms">
-      <div>
-        <p class="eyebrow sans">What the pool holds</p>
-        <h2>Tools, skills, memories.</h2>
-        <p class="sec-lead">Three forms, one record format: provenance, version, source task, delivery count, and the useful and harmful labels received.</p>
-        <div class="form-list sans">
-          <div class="form"><div class="tag" style="color:var(--tool)">Tool</div><div><h3>Executable Python</h3><p>A function plus an interface description. Registered only after sandbox tests pass. Deduplicated on capability, not on name.</p></div></div>
-          <div class="form"><div class="tag" style="color:var(--skill)">Skill</div><div><h3>A procedure</h3><p>Natural-language steps for a class of tasks, with the tools it depends on. Long skills are compacted; proven memories are promoted into one.</p></div></div>
-          <div class="form"><div class="tag" style="color:var(--mem)">Memory</div><div><h3>A short lesson</h3><p>Strategic, procedural, or tool-usage. Retrieved by semantic and keyword recall, then curated by a model under a delivery budget.</p></div></div>
-        </div>
-      </div>
-      <div class="ladder sans">
-        <h3>Four layers of evolution</h3>
-        <p class="sub">The first three live in the pool. Policy is optional RL on the model itself, in <span class="mono">ouroboros/rl/</span>.</p>
-        <div class="step"><b style="color:var(--tool)">Tool</b><span>Working code, parameterized and tested, so the next task calls it instead of rewriting it.</span></div>
-        <div class="step"><b style="color:var(--skill)">Skill</b><span>A procedure over tools. Packed from a trajectory that actually succeeded.</span></div>
-        <div class="step"><b style="color:var(--mem)">Memory</b><span>The lesson that did not fit a procedure: a constraint, a failure mode, an API name.</span></div>
-        <div class="step"><b>Policy</b><span>Optional. Train the model on the traces. Not required for any result on this page.</span></div>
-      </div>
+      <div class="form"><div class="tag" style="color:var(--manager)">Tool</div><h3>Working code</h3><p>A tested Python function the next task can call instead of rewriting. Registered only after it passes a sandbox, and deduplicated by what it does, not its name.</p></div>
+      <div class="form"><div class="tag" style="color:var(--amber)">Skill</div><h3>A procedure</h3><p>Plain-language steps for a class of tasks, packed from a run that actually succeeded, with the tools it depends on.</p></div>
+      <div class="form"><div class="tag" style="color:var(--worker)">Memory</div><h3>A short lesson</h3><p>The thing that didn't fit a procedure — a constraint, a failure mode, the real name of an API. Retrieved when it's relevant to the task at hand.</p></div>
     </div>
   </div>
 </section>
 
 <section id="results">
   <div class="wrap">
-    <p class="eyebrow sans">Main comparison</p>
-    <h2>Same model. Evolution on, evolution off.</h2>
-    <p class="sec-lead">Worker, Judge, and Manager all use <span class="mono">gemini-3.7-flash</span>. Numbers are mean ± standard deviation over three runs. The paired test is exact McNemar, Wilcoxon on PAST-Bench. External methods run on the same Worker and the same environment adapter.</p>
+    <div class="sec-head">
+      <p class="eyebrow">The results</p>
+      <h2>Same model. Evolution on beats evolution off.</h2>
+      <p class="sec-lead">Worker, Judge, and Manager all run on <span class="mono">gemini-3.7-flash</span>. Every bar is a paired comparison on the same tasks — the only thing that changes is whether the pool is allowed to evolve.</p>
+    </div>
 
     <div class="chart-card">
       <div class="chart-head">
         <div>
-          <h3>Task outcome, with and without evolution</h3>
-          <p class="cap sans">AppWorld rows are task goal completion. Scenario completion is in the table. Ouroboros leads the external methods on SkillFlow, PAST-Bench, and ScienceWorld; Dynamic Cheatsheet leads on AppWorld.</p>
+          <h3>Task success, five benchmarks</h3>
+          <p class="cap">Each benchmark improves once evolution is on. Compare against four published methods in the table view.</p>
         </div>
-        <button class="toggle sans" data-twin="cmp-table">Table</button>
+        <button class="toggle" data-twin="cmp-table">Table</button>
       </div>
-      <div class="legend sans" id="cmp-legend"></div>
+      <div class="legend" id="cmp-legend"></div>
       <div id="cmp-chart"></div>
       <div class="scroll" id="cmp-table" hidden>
         <table class="data">
           <thead>
-            <tr><th>Benchmark</th><th>w/o evo</th><th>w/ evo</th><th>p</th><th>ACE</th><th>ReasoningBank</th><th>AWM</th><th>Dynamic Cheatsheet</th></tr>
+            <tr><th>Benchmark</th><th>Off</th><th>On</th><th>p</th><th>ACE</th><th>ReasoningBank</th><th>AWM</th><th>Dyn. Cheatsheet</th></tr>
           </thead>
           <tbody id="cmp-body"></tbody>
         </table>
-      </div>
-    </div>
-
-    <div class="pair">
-      <div class="chart-card">
-        <h3>What each asset form contributes</h3>
-        <p class="cap sans">SkillFlow, second pass over 164 tasks. Memories carry most of the gain. Tools and skills still add on top.</p>
-        <div class="bars sans" id="form-bars"></div>
-      </div>
-      <div class="chart-card">
-        <h3>Pool at the end of one run</h3>
-        <p class="cap sans">Every run starts from eight general tools plus one benchmark interaction tool, and no base skills or memories.</p>
-        <div class="scroll">
-          <table class="data">
-            <thead><tr><th>Benchmark</th><th>Memories</th><th>Skills</th><th>Tools</th></tr></thead>
-            <tbody>
-              <tr><td>AppWorld</td><td>39</td><td>30</td><td>1</td></tr>
-              <tr><td>SkillsBench</td><td>115</td><td>50</td><td>25</td></tr>
-              <tr><td>SkillFlow</td><td>71</td><td>16</td><td>16</td></tr>
-              <tr><td>PAST-Bench</td><td>52</td><td>3</td><td>0</td></tr>
-              <tr><td>ScienceWorld</td><td>124</td><td>19</td><td>0</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="governance" style="padding-top:12px">
-  <div class="wrap">
-    <p class="eyebrow sans">Governance</p>
-    <h2>A smaller pool, and a better one.</h2>
-    <p class="sec-lead">On the same 90 training and 57 development AppWorld tasks, a pool that only grows reaches 328 evolved memories and 88.7% task completion. With retirement, amendment, and consolidation, the pool levels off at 64 — about one fifth — and the three governed runs reach 90.7% task and 81.0% scenario completion.</p>
-
-    <div class="chart-card">
-      <div class="chart-head">
-        <div>
-          <h3>Evolved memories over the AppWorld stream</h3>
-          <p class="cap sans">Ungoverned grows almost linearly. Governed flattens. At the end, 48.8% of ungoverned memories have a near-duplicate at cosine ≥ 0.8, against 3.2% governed. At matched pool size the gap is 27.4% against 3.2%.</p>
-        </div>
-        <button class="toggle sans" data-twin="growth-table">Table</button>
-      </div>
-      <div class="legend sans">
-        <span><i style="background:#2f62a8"></i>Ungoverned, write only</span>
-        <span><i style="background:#b4453f"></i>Governed, amend and retire</span>
-      </div>
-      <div id="growth-chart"></div>
-      <div class="scroll" id="growth-table" hidden>
-        <table class="data">
-          <thead><tr><th>Tasks seen</th><th>Ungoverned memories</th><th>Governed memories</th></tr></thead>
-          <tbody>
-            <tr><td>0</td><td>0</td><td>10</td></tr>
-            <tr><td>25</td><td>72</td><td>21</td></tr>
-            <tr><td>50</td><td>141</td><td>40</td></tr>
-            <tr><td>75</td><td>182</td><td>42</td></tr>
-            <tr><td>100</td><td>230</td><td>46</td></tr>
-            <tr><td>125</td><td>282</td><td>59</td></tr>
-            <tr><td>147</td><td>328</td><td>64</td></tr>
-          </tbody>
-        </table>
+        <p class="cap" style="margin-top:12px">Mean ± s.d. over three runs. Paired test is exact McNemar (Wilcoxon on PAST-Bench). External methods run on the same Worker and environment.</p>
       </div>
     </div>
 
     <div class="chart-card">
       <div class="chart-head">
         <div>
-          <h3>Assets created, and later used by another task</h3>
-          <p class="cap sans">Created during evolution, then delivered, called, or returned by a Worker search on a different task. ScienceWorld counts the first 1,000 training tasks. Panels do not share a scale.</p>
+          <h3>Memories carry most of the gain</h3>
+          <p class="cap">SkillFlow, second pass over 164 tasks. Each asset type helps; together they help most.</p>
         </div>
-        <button class="toggle sans" data-twin="reuse-table">Table</button>
       </div>
-      <div class="legend sans">
-        <span><i style="background:var(--base)"></i>Created, not reused</span>
-        <span><i style="background:var(--mem)"></i>Memory reused</span>
-        <span><i style="background:var(--skill)"></i>Skill reused</span>
-        <span><i style="background:var(--tool)"></i>Tool reused</span>
-      </div>
-      <div id="reuse-chart"></div>
-      <div class="scroll" id="reuse-table" hidden>
-        <table class="data">
-          <thead><tr><th>Benchmark</th><th>Form</th><th>Created</th><th>Reused in another task</th><th>Used in ≥1 task</th><th>Used in ≥2 tasks</th></tr></thead>
-          <tbody id="reuse-body"></tbody>
-        </table>
-      </div>
+      <div class="bars" id="form-bars"></div>
     </div>
   </div>
 </section>
 
-<section id="case" style="padding-top:8px">
-  <div class="wrap">
-    <p class="eyebrow sans">One amendment</p>
-    <h2>The memory named an API that does not exist.</h2>
-    <p class="sec-lead">AppWorld training task <span class="mono">3c13f5a_1</span>. Read last month's electricity bill and request equal shares from three roommates on Venmo, note “For electricity bill.”</p>
-    <div class="case sans">
-      <article>
-        <div class="n" style="color:var(--bad)">1 · The error</div>
-        <h3>read_file is not an endpoint</h3>
-        <p>Memory <code>619f05ea</code> gives sound authentication advice and then lists <code>read_file</code>. The Worker calls it. The environment answers: no API named <code>read_file</code> in the file system app.</p>
-      </article>
-      <article>
-        <div class="n" style="color:var(--worker)">2 · Recovery</div>
-        <h3>The Worker finds show_file</h3>
-        <p>It reads the API descriptions, calls <code>show_file</code>, and takes the <code>content</code> field. The bill is $119. Split four ways, that is $29.75 per roommate.</p>
-      </article>
-      <article>
-        <div class="n" style="color:var(--manager)">3 · The write</div>
-        <h3>Same id, corrected text</h3>
-        <p>The Judge specifies <code>read_file → show_file</code>. The Manager applies it under the same memory id. The task passes all six official checks. The authentication rule stays; the bad endpoint name does not.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="theory">
-  <div class="wrap">
-    <p class="eyebrow sans">When to stop writing</p>
-    <h2>The gain from another task falls off.</h2>
-    <p class="sec-lead">The loss of a pool after n tasks splits into what was never written, what retrieval failed to deliver, and what it cost to manage. Good–Turing on observed asset use estimates the part that further evolution can still buy.</p>
-    <div class="loss" aria-label="Loss decomposition">
-      L(n) = R_unseen + R_missed + R_lost(τ)<br>
-      <span class="dim">   + A_miss + A_misfire + A_crowd(τ) + λ C(n)</span>
-    </div>
-    <div class="gaps sans">
-      <div class="gap">
-        <h3>Not in the pool</h3>
-        <dl>
-          <dt>R_unseen</dt><dd>A need has not appeared yet. Estimated by f₁/T, the share of asset types seen exactly once.</dd>
-          <dt>R_missed</dt><dd>The need appeared, and nothing was written.</dd>
-          <dt>R_lost</dt><dd>It was written, then erased by compression at threshold τ.</dd>
-        </dl>
-      </div>
-      <div class="gap">
-        <h3>In the pool, not delivered</h3>
-        <dl>
-          <dt>A_miss</dt><dd>A suitable asset existed and was not selected under budget k.</dd>
-          <dt>A_misfire</dt><dd>An irrelevant asset was delivered and interfered.</dd>
-          <dt>A_crowd</dt><dd>Near-duplicates consumed the delivery slots. This is what governance is for.</dd>
-        </dl>
-      </div>
+<section id="governance" class="band" style="padding:88px 0">
+  <div class="wrap" style="padding:0 24px">
+    <div class="sec-head">
+      <p class="eyebrow">Why governance matters</p>
+      <h2>One-fifth the pool. A little more completion.</h2>
+      <p class="sec-lead">A pool that only grows bloats with near-duplicates that crowd out what matters. Revision and retirement hold it to about one-fifth the size — while task completion goes slightly <em>up</em>.</p>
     </div>
 
-    <div class="chart-card" style="margin-top:18px">
-      <div class="chart-head">
-        <div>
-          <h3>Frozen score of saved pools, as unseen demand falls</h3>
-          <p class="cap sans">Each point is a pool saved mid-stream and evaluated frozen. While f₁/T is still falling, the score rises. Once it settles near 1%, further evolution barely moves the score. Two panels, one axis each — the paper figure uses a dual axis, which we do not.</p>
+    <div class="gov-grid">
+      <div class="chart-card" style="box-shadow:var(--shadow-lg)">
+        <div class="chart-head">
+          <div>
+            <h3>Memories kept over an AppWorld run</h3>
+            <p class="cap">Same 147 tasks, two policies. Write-only climbs to 328. Governed holds at 64.</p>
+          </div>
+          <button class="toggle" data-twin="growth-table">Table</button>
         </div>
-        <button class="toggle sans" data-twin="bound-table">Table</button>
-      </div>
-      <div id="bound-chart"></div>
-      <div class="scroll" id="bound-table" hidden>
-        <table class="data">
-          <thead><tr><th>Stream</th><th>No evolved assets</th><th>Mid-stream</th><th>End of stream</th></tr></thead>
-          <tbody>
-            <tr><td>ScienceWorld</td><td>83.9</td><td>92.7 after 200 variations</td><td>93.4 after 1,000</td></tr>
-            <tr><td>AppWorld</td><td>86.1</td><td>92.1 after 75 tasks</td><td>90.3–92.1 up to 147</td></tr>
-            <tr><td>PAST-Bench</td><td>0.517</td><td>0.585 after 100 episodes</td><td>0.595 after 204</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="pair">
-      <div class="chart-card">
-        <h3>Best τ depends on retrieval</h3>
-        <p class="cap sans">AppWorld, exposure capped at two memories so retrieval stays selective. Full recall peaks at a higher τ than keyword recall, which peaks higher than random. Finer retention pays only when retrieval can use the distinction.</p>
-        <div class="scroll">
+        <div class="legend">
+          <span><i style="background:var(--base)"></i>Write only</span>
+          <span><i style="background:var(--brand)"></i>Governed — revise &amp; retire</span>
+        </div>
+        <div id="growth-chart"></div>
+        <div class="scroll" id="growth-table" hidden>
           <table class="data">
-            <thead><tr><th>Retrieval</th><th>Best τ</th><th>Completion</th></tr></thead>
+            <thead><tr><th>Tasks seen</th><th>Write only</th><th>Governed</th></tr></thead>
             <tbody>
-              <tr><td>Full, semantic + keyword</td><td>0.65</td><td>58.33%</td></tr>
-              <tr><td>Keyword only</td><td>0.50</td><td>55.36%</td></tr>
-              <tr><td>Random</td><td>0.45</td><td>46.43%</td></tr>
+              <tr><td>0</td><td>0</td><td>10</td></tr>
+              <tr><td>25</td><td>72</td><td>21</td></tr>
+              <tr><td>50</td><td>141</td><td>40</td></tr>
+              <tr><td>75</td><td>182</td><td>42</td></tr>
+              <tr><td>100</td><td>230</td><td>46</td></tr>
+              <tr><td>125</td><td>282</td><td>59</td></tr>
+              <tr><td>147</td><td>328</td><td>64</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap sans">On the 328-memory pool, τ = 0.5 removes 58% of memories (328 → 139) and completion stays inside 86.3–90.5% for every threshold, with no paired difference from the full pool (p ≥ 0.26).</p>
       </div>
+
       <div class="chart-card">
-        <h3>Delivered memories get more useful</h3>
-        <p class="cap sans">Non-useful-label rate over the evolution stream. Harmful labels stay rare; the drop is mostly neutral deliveries becoming useful.</p>
-        <div class="bars sans" id="label-bars"></div>
+        <h3>And the smaller pool is better</h3>
+        <p class="cap">Same AppWorld run, write-only vs. governed.</p>
+        <div class="metric">
+          <div class="mh"><b>Near-duplicate memories</b><span class="delta down">−45.6 pt</span></div>
+          <div class="gbar"><span class="k">Write only</span><div class="t"><div class="f" id="dup-a"></div></div><span class="v">48.8%</span></div>
+          <div class="gbar"><span class="k">Governed</span><div class="t"><div class="f" id="dup-b"></div></div><span class="v">3.2%</span></div>
+        </div>
+        <div class="metric">
+          <div class="mh"><b>Task completion</b><span class="delta down">+2.0 pt</span></div>
+          <div class="gbar"><span class="k">Write only</span><div class="t"><div class="f" id="cmp-a"></div></div><span class="v">88.7%</span></div>
+          <div class="gbar"><span class="k">Governed</span><div class="t"><div class="f" id="cmp-b"></div></div><span class="v">90.7%</span></div>
+        </div>
+        <p class="cap" style="margin:16px 0 0">Fewer, cleaner memories — and nothing lost. Duplicates measured at cosine ≥ 0.8.</p>
       </div>
     </div>
   </div>
@@ -712,10 +465,12 @@ footer a{ color:var(--ink-soft); }
 
 <section id="code">
   <div class="wrap">
-    <p class="eyebrow sans">Run it</p>
-    <h2>A framework, and an MCP server.</h2>
-    <p class="sec-lead">Python 3.11, a Qdrant server, and one command for a short run. The Manager and Judge also ship alone, so an agent on any framework can use the same lifecycle.</p>
-    <div class="cols-2">
+    <div class="sec-head">
+      <p class="eyebrow">Run it</p>
+      <h2>Up and running in two commands.</h2>
+      <p class="sec-lead">Python 3.11 and a Qdrant server. Ships as a framework and as an MCP server, so an agent on any stack can use the same lifecycle. MIT licensed.</p>
+    </div>
+    <div class="grid-2">
       <div>
         <pre>cd ouroboros-framework
 pip install -e ".[dev,embed]"
@@ -723,508 +478,224 @@ cp .env.example .env
 
 python scripts/run_eval.py \
   --dataset lifelong --limit 5 --random</pre>
-        <p class="cap sans" style="margin-top:10px"><code>--frozen</code> evaluates a saved pool with no writes. <code>--reset</code> clears that dataset's pool first. Assets land in <span class="mono">.sea/&lt;dataset&gt;/</span>.</p>
+        <p class="cap" style="margin-top:12px"><code>--frozen</code> evaluates a saved pool with no writes · <code>--reset</code> clears it first. Assets land in <span class="mono">.sea/&lt;dataset&gt;/</span>.</p>
       </div>
-      <div class="card sans">
-        <h3>Six MCP tools</h3>
-        <ul>
-          <li><code>ouro_retrieve</code>, <code>ouro_search_memory</code> — deliver memories and skills.</li>
-          <li><code>ouro_distill</code> — learn from a submitted trajectory.</li>
-          <li><code>ouro_label</code> — mark delivered assets once ground truth exists.</li>
-          <li><code>ouro_pool_status</code>, <code>ouro_govern</code> — inspect and maintain the pool.</li>
+      <div class="card">
+        <h3>The MCP server, six tools</h3>
+        <ul style="margin:0; padding-left:18px; list-style:none">
+          <li><code>ouro_retrieve</code> · <code>ouro_search_memory</code> — deliver memories and skills</li>
+          <li><code>ouro_distill</code> — learn from a finished run</li>
+          <li><code>ouro_label</code> — mark assets once the outcome is known</li>
+          <li><code>ouro_pool_status</code> · <code>ouro_govern</code> — inspect and maintain the pool</li>
         </ul>
-        <p class="cap sans">Stdio or streamable HTTP. It does not need the framework installed beside it. MIT license.</p>
+        <p class="cap" style="margin-top:14px">Stdio or streamable HTTP. Runs without the framework installed beside it.</p>
       </div>
-    </div>
-    <div class="chart-card" style="margin-top:16px">
-      <h3>Benchmarks in the repository</h3>
-      <div class="scroll">
-        <table class="data">
-          <thead><tr><th>Key</th><th>Benchmark</th><th>Patch</th></tr></thead>
-          <tbody>
-            <tr><td>lifelong</td><td>LifelongAgentBench, DB / OS / KG</td><td>lifelong_patch</td></tr>
-            <tr><td>skills</td><td>SkillsBench</td><td>skills_patch</td></tr>
-            <tr><td>skillflow</td><td>SkillFlow</td><td>skillflow_patch</td></tr>
-            <tr><td>past</td><td>PAST-Bench self-evolve</td><td>past_patch</td></tr>
-            <tr><td>appworld</td><td>AppWorld</td><td>appworld_patch</td></tr>
-            <tr><td>scienceworld</td><td>ScienceWorld</td><td>scienceworld_patch</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="cap sans">Datasets are not in the repository. Entries in <span class="mono">configs/datasets.yaml</span> point at a <span class="mono">dataset/</span> directory next to the clone.</p>
     </div>
   </div>
 </section>
 
-<footer class="sans">
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Give your agent a memory worth keeping.</h2>
+      <p>Read the paper for the full method and every benchmark, or clone the repo and run it in minutes.</p>
+      <div class="hero-row" style="margin-bottom:0">
+        <a class="btn btn-primary" href="https://github.com/EtaYang10th/Ouroboros">View on GitHub</a>
+        <a class="btn btn-ghost" href="assets/paper/ouroboros-asset-lifecycle.pdf">Read the paper</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
   <div class="wrap in">
     <div>
       <b style="color:var(--ink)">Ouroboros</b> — When to Write, Revise, and Retire: Asset Lifecycle Management for LLM Agents.
-      <div>Worker executes · Judge assesses · Manager evolves.</div>
+      <div class="authors">Yang Zhou, Chao Feng, Can Jin, Zihan Dong, Yuhan Xia, Joy Guo, Jing Zhu, Dimitris N. Metaxas, Shaoyang Li.</div>
     </div>
     <div>
-      <a href="assets/paper/ouroboros-asset-lifecycle.pdf">Paper PDF</a>
-      &nbsp;·&nbsp;
+      <a href="assets/paper/ouroboros-asset-lifecycle.pdf">Paper</a> &nbsp;·&nbsp;
       <a href="https://github.com/EtaYang10th/Ouroboros">GitHub</a>
     </div>
   </div>
 </footer>
 
-<div class="tip sans" id="tip" role="tooltip"></div>
+<div class="tip" id="tip" role="tooltip"></div>
 
 <script>
 (function(){
+  var NS = "http://www.w3.org/2000/svg";
   var $ = function(id){ return document.getElementById(id); };
+  var css = function(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
   var tip = $("tip");
-  function showTip(html, x, y){
-    tip.innerHTML = html;
-    tip.style.display = "block";
+  function showTip(html,x,y){
+    tip.innerHTML = html; tip.style.display = "block";
     var w = tip.offsetWidth, h = tip.offsetHeight;
-    var left = Math.min(x + 14, window.innerWidth - w - 12);
-    var top = Math.max(12, y - h - 12);
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
+    tip.style.left = Math.min(x+14, window.innerWidth-w-12)+"px";
+    tip.style.top = Math.max(12, y-h-12)+"px";
   }
   function hideTip(){ tip.style.display = "none"; }
+  function el(tag,attrs){ var e = document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
 
   document.querySelectorAll(".toggle").forEach(function(b){
     b.addEventListener("click", function(){
-      var el = $(b.getAttribute("data-twin"));
-      var on = el.hidden;
-      el.hidden = !on;
-      b.textContent = on ? "Chart" : "Table";
+      var t = $(b.getAttribute("data-twin")), on = t.hidden;
+      t.hidden = !on; b.textContent = on ? "Chart" : "Table";
     });
   });
 
   var video = $("promo");
   document.querySelectorAll("#chapters button").forEach(function(b){
     b.addEventListener("click", function(){
-      video.currentTime = +b.getAttribute("data-t");
-      video.play();
+      video.currentTime = +b.getAttribute("data-t"); video.play();
       document.querySelectorAll("#chapters button").forEach(function(x){ x.classList.remove("on"); });
       b.classList.add("on");
     });
   });
 
-  /* comparison bars */
+  var BRAND = css("--brand"), BASE = css("--base"), CARD = css("--card");
+
+  /* comparison: before -> after, one row per benchmark */
   var CMP = [
-    ["SkillsBench", 70.3, 1.4, 77.4, 0.8, ".006", 69.9, 75.3, 69.5, 72.8],
-    ["SkillFlow", 58.4, 1.3, 69.3, 1.3, "<.001", 61.0, 61.0, 62.2, 62.8],
-    ["PAST-Bench", 53.2, 1.0, 62.5, 1.1, "<.001", 56.1, 56.8, 54.5, 61.5],
-    ["ScienceWorld", 83.9, 2.1, 95.3, 0.4, "<.001", 89.3, 89.7, 90.0, 82.6],
-    ["AppWorld Test", 86.1, 1.4, 90.7, 3.3, ".003", 90.5, 88.7, 84.5, 95.2],
-    ["AppWorld Challenge", 78.0, 1.1, 82.1, 1.2, "<.001", 83.5, 80.8, 77.0, 88.0]
+    ["ScienceWorld", 83.9, 95.3, "<.001", 89.3, 89.7, 90.0, 82.6],
+    ["SkillFlow", 58.4, 69.3, "<.001", 61.0, 61.0, 62.2, 62.8],
+    ["PAST-Bench", 53.2, 62.5, "<.001", 56.1, 56.8, 54.5, 61.5],
+    ["SkillsBench", 70.3, 77.4, ".006", 69.9, 75.3, 69.5, 72.8],
+    ["AppWorld", 86.1, 90.7, ".003", 90.5, 88.7, 84.5, 95.2]
   ];
-  var body = $("cmp-body");
+  var cbody = $("cmp-body");
   CMP.forEach(function(r){
     var tr = document.createElement("tr");
-    var cells = [r[0], r[1].toFixed(1)+"±"+r[2].toFixed(1), r[3].toFixed(1)+"±"+r[4].toFixed(1), r[5],
-      r[6].toFixed(1), r[7].toFixed(1), r[8].toFixed(1), r[9].toFixed(1)];
-    cells.forEach(function(c){
-      var td = document.createElement("td");
-      td.textContent = c;
-      tr.appendChild(td);
+    [r[0], r[1].toFixed(1), r[2].toFixed(1), r[3], r[4].toFixed(1), r[5].toFixed(1), r[6].toFixed(1), r[7].toFixed(1)]
+      .forEach(function(c){ var td = document.createElement("td"); td.textContent = c; tr.appendChild(td); });
+    cbody.appendChild(tr);
+  });
+  (function(){
+    var leg = $("cmp-legend");
+    [["Evolution off", BASE],["Evolution on", BRAND]].forEach(function(s){
+      var sp = document.createElement("span");
+      var i = document.createElement("i"); i.style.background = s[1];
+      sp.appendChild(i); sp.appendChild(document.createTextNode(s[0])); leg.appendChild(sp);
     });
-    body.appendChild(tr);
-  });
-
-  var series = [
-    {name:"Ouroboros, no evolution", color:"#9aa9b8"},
-    {name:"Ouroboros, with evolution", color:"#1baf7a"}
-  ];
-  var leg = $("cmp-legend");
-  series.forEach(function(s){
-    var sp = document.createElement("span");
-    var i = document.createElement("i");
-    i.style.background = s.color;
-    sp.appendChild(i);
-    sp.appendChild(document.createTextNode(s.name));
-    leg.appendChild(sp);
-  });
-
+  })();
   function cmpSVG(){
-    var W = 760, rowH = 46, top = 8, left = 150, right = 36;
-    var H = top + CMP.length * rowH + 8;
-    var max = 100;
-    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    svg.setAttribute("class","chart");
-    svg.setAttribute("role","img");
-    svg.setAttribute("aria-label","Paired bars of task outcome with and without evolution. External methods are in the table.");
-    function bar(x, y, w, h, color){
-      var r = document.createElementNS(svg.namespaceURI,"rect");
-      r.setAttribute("x", x); r.setAttribute("y", y);
-      r.setAttribute("width", Math.max(0,w)); r.setAttribute("height", h);
-      r.setAttribute("rx", w>4?4:0);
-      r.setAttribute("fill", color);
-      return r;
-    }
-    CMP.forEach(function(r, i){
+    var W=720, rowH=58, top=6, left=118, right=46;
+    var H = top + CMP.length*rowH + 6, max=100;
+    var svg = el("svg",{viewBox:"0 0 "+W+" "+H, class:"chart", role:"img",
+      "aria-label":"Task success per benchmark, evolution off versus on. On is higher in every case."});
+    CMP.forEach(function(r,i){
       var y = top + i*rowH;
-      var label = document.createElementNS(svg.namespaceURI,"text");
-      label.setAttribute("x", left-10); label.setAttribute("y", y+20);
-      label.setAttribute("text-anchor","end");
-      label.setAttribute("fill","currentColor");
-      label.setAttribute("font-size","13");
-      label.setAttribute("font-family","Inter, sans-serif");
-      label.textContent = r[0];
-      svg.appendChild(label);
-      var vals = [r[1], r[3]];
-      var colors = ["#9aa9b8", "#1baf7a"];
-      var names = ["No evolution", "With evolution"];
-      vals.forEach(function(v, k){
-        var by = y + 8 + k*16;
-        var w = (v/max) * (W - left - right);
-        var rect = bar(left, by, w, 11, colors[k]);
-        svg.appendChild(rect);
-        var hit = bar(left, by-3, W-left-right, 17, "transparent");
-        hit.style.cursor = "pointer";
-        var text = "<b>"+v.toFixed(1)+"%</b> · "+names[k]+"<br>"+r[0];
-        if(k===1) text += "<br>paired p "+r[5];
-        hit.addEventListener("pointermove", function(e){ showTip(text, e.clientX, e.clientY); });
+      var lab = el("text",{x:left-12, y:y+rowH/2, "text-anchor":"end", fill:"currentColor",
+        "font-size":"13.5","font-weight":"600","dominant-baseline":"middle"});
+      lab.textContent = r[0]; svg.appendChild(lab);
+      var vals=[r[1],r[2]], cols=[BASE,BRAND], names=["off","on"];
+      vals.forEach(function(v,k){
+        var by = y + 8 + k*20;
+        var w = (v/max)*(W-left-right);
+        svg.appendChild(el("rect",{x:left, y:by, width:Math.max(0,w), height:14, rx:4, fill:cols[k]}));
+        var end = el("text",{x:left+w+7, y:by+11, fill:"currentColor","font-size":"12",
+          "font-weight":k===1?"700":"500", opacity:k===1?"1":"0.7"});
+        end.textContent = v.toFixed(1); svg.appendChild(end);
+        var hit = el("rect",{x:left, y:by-3, width:W-left-right, height:20, fill:"transparent"});
+        hit.style.cursor="pointer";
+        hit.addEventListener("pointermove", function(e){
+          showTip("<b>"+v.toFixed(1)+"%</b> · evolution "+names[k]+"<br>"+r[0]+(k?"<br>paired p "+r[3]:""), e.clientX, e.clientY);
+        });
         hit.addEventListener("pointerleave", hideTip);
         svg.appendChild(hit);
       });
-      var end = document.createElementNS(svg.namespaceURI,"text");
-      var ew = (vals[1]/max) * (W-left-right);
-      end.setAttribute("x", left + ew + 6);
-      end.setAttribute("y", y + 8 + 16 + 9);
-      end.setAttribute("fill","currentColor");
-      end.setAttribute("font-size","11");
-      end.setAttribute("font-family","Inter, sans-serif");
-      end.textContent = vals[1].toFixed(1);
-      svg.appendChild(end);
     });
     return svg;
   }
   $("cmp-chart").appendChild(cmpSVG());
 
-  /* asset form */
+  /* asset form contribution */
   var FORMS = [
-    ["None", 58.4],
-    ["Tools only", 60.2],
-    ["Skills only", 60.4],
-    ["Tools + skills", 61.6],
-    ["Tools + memories", 65.4],
-    ["Memories only", 66.3],
-    ["Skills + memories", 68.7],
-    ["All three", 69.3]
+    ["None", 58.4, 0],["Tools only", 60.2, 0],["Skills only", 60.4, 0],
+    ["Tools + skills", 61.6, 0],["Tools + memories", 65.4, 0],["Memories only", 66.3, 0],
+    ["Skills + memories", 68.7, 0],["All three", 69.3, 1]
   ];
   var fb = $("form-bars");
-  FORMS.forEach(function(r, i){
-    var row = document.createElement("div");
-    row.className = "bar-row";
-    var name = document.createElement("div");
-    name.className = "name";
-    name.textContent = r[0];
-    var track = document.createElement("div");
-    track.className = "track";
-    var fill = document.createElement("div");
-    fill.className = "fill";
-    fill.style.width = ((r[1]-50)/25*100) + "%";
-    fill.style.marginLeft = "0";
-    fill.style.background = i===FORMS.length-1 ? "var(--manager)" : "var(--mem)";
-    fill.style.opacity = i===FORMS.length-1 ? "1" : "0.55";
+  FORMS.forEach(function(r){
+    var row = document.createElement("div"); row.className = "bar-row";
+    var name = document.createElement("div"); name.className="name"; name.textContent=r[0];
+    var track = document.createElement("div"); track.className="track";
+    var fill = document.createElement("div"); fill.className="fill";
+    fill.style.width = ((r[1]-56)/14*100)+"%";
+    fill.style.background = r[2] ? BRAND : "color-mix(in srgb,"+BRAND+" 42%, transparent)";
     track.appendChild(fill);
-    var val = document.createElement("div");
-    val.className = "val";
-    val.textContent = r[1].toFixed(1);
+    var val = document.createElement("div"); val.className="val"; val.textContent=r[1].toFixed(1);
     track.addEventListener("pointermove", function(e){
-      showTip("<b>"+r[1].toFixed(1)+"%</b><br>"+r[0]+" on SkillFlow", e.clientX, e.clientY);
+      showTip("<b>"+r[1].toFixed(1)+"%</b><br>"+r[0]+" · SkillFlow", e.clientX, e.clientY);
     });
     track.addEventListener("pointerleave", hideTip);
     row.appendChild(name); row.appendChild(track); row.appendChild(val);
     fb.appendChild(row);
   });
 
-  /* label rate */
-  var LABELS = [
-    ["SkillFlow", 56.3, 36.7],
-    ["AppWorld", 31.8, 16.8],
-    ["ScienceWorld", 35.2, 20.9]
-  ];
-  var lb = $("label-bars");
-  LABELS.forEach(function(r){
-    var row = document.createElement("div");
-    row.className = "bar-row";
-    row.style.gridTemplateColumns = "110px 1fr 92px";
-    var name = document.createElement("div");
-    name.className = "name";
-    name.textContent = r[0];
-    var track = document.createElement("div");
-    track.className = "track";
-    track.style.position = "relative";
-    var a = document.createElement("div");
-    a.className = "fill";
-    a.style.position = "absolute"; a.style.left = "0"; a.style.top = "3px";
-    a.style.height = "10px";
-    a.style.width = (r[1]/70*100)+"%";
-    a.style.background = "#9aa9b8";
-    var b = document.createElement("div");
-    b.className = "fill";
-    b.style.position = "absolute"; b.style.left = "0"; b.style.top = "3px";
-    b.style.height = "10px";
-    b.style.width = (r[2]/70*100)+"%";
-    b.style.background = "var(--manager)";
-    track.appendChild(a); track.appendChild(b);
-    var val = document.createElement("div");
-    val.className = "val";
-    val.textContent = r[1].toFixed(1)+"→"+r[2].toFixed(1);
-    track.addEventListener("pointermove", function(e){
-      showTip("<b>"+r[1].toFixed(1)+"% → "+r[2].toFixed(1)+"%</b><br>Non-useful labels, "+r[0], e.clientX, e.clientY);
-    });
-    track.addEventListener("pointerleave", hideTip);
-    row.appendChild(name); row.appendChild(track); row.appendChild(val);
-    lb.appendChild(row);
-  });
-
-  /* reuse */
-  var REUSE = [
-    ["AppWorld", "Memory", 53, 9, 74, 58],
-    ["AppWorld", "Tool", 26, 19, 19, 14],
-    ["AppWorld", "Skill", 33, 24, 24, 16],
-    ["SkillsBench", "Memory", 115, 48, 95, 40],
-    ["SkillsBench", "Tool", 25, 4, 21, 4],
-    ["SkillsBench", "Skill", 52, 10, 38, 9],
-    ["SkillFlow", "Memory", 85, 14, 135, 114],
-    ["SkillFlow", "Tool", 39, 25, 26, 22],
-    ["SkillFlow", "Skill", 20, 18, 21, 19],
-    ["PAST-Bench", "Memory", 99, 41, 122, 119],
-    ["PAST-Bench", "Tool", 0, 0, 0, 0],
-    ["PAST-Bench", "Skill", 1, 1, 3, 3],
-    ["ScienceWorld", "Memory", 105, 67, 84, 67],
-    ["ScienceWorld", "Tool", 0, 0, 0, 0],
-    ["ScienceWorld", "Skill", 19, 18, 19, 18]
-  ];
-  var rb = $("reuse-body");
-  REUSE.forEach(function(r){
-    if(r[2]===0 && r[4]===0) return;
-    var tr = document.createElement("tr");
-    [r[0], r[1], r[2], r[3], r[4], r[5]].forEach(function(c){
-      var td = document.createElement("td");
-      td.textContent = c;
-      tr.appendChild(td);
-    });
-    rb.appendChild(tr);
-  });
-
-  var colorOf = {Memory:"#2a78d6", Skill:"#eb6834", Tool:"#1baf7a"};
-  function reuseSVG(){
-    var benches = ["AppWorld","SkillsBench","SkillFlow","PAST-Bench","ScienceWorld"];
-    var forms = ["Memory","Skill","Tool"];
-    var W = 760, H = 250, left = 36, right = 12, top = 16, bottom = 28;
-    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    svg.setAttribute("class","chart");
-    svg.setAttribute("role","img");
-    svg.setAttribute("aria-label","Stacked bars of assets created during evolution, split into reused and not reused.");
-    var max = 140;
-    var slot = (W-left-right) / benches.length;
-    benches.forEach(function(b, i){
-      var rows = REUSE.filter(function(r){ return r[0]===b; });
-      var total = rows.reduce(function(s,r){ return s+r[2]; }, 0);
-      var x = left + i*slot + slot*0.22;
-      var bw = slot*0.56;
-      var y = top + (H-top-bottom) * (1 - total/max);
-      var acc = 0;
-      rows.forEach(function(r){
-        var reused = r[3], rest = r[2]-r[3];
-        [[rest, "#c5d0d6"], [reused, colorOf[r[1]]]].forEach(function(seg){
-          if(seg[0]<=0) return;
-          var h = (seg[0]/max) * (H-top-bottom);
-          var yy = top + (H-top-bottom) - ((acc+seg[0])/max)*(H-top-bottom);
-          var rect = document.createElementNS(svg.namespaceURI,"rect");
-          rect.setAttribute("x", x); rect.setAttribute("y", yy+1);
-          rect.setAttribute("width", bw); rect.setAttribute("height", Math.max(0,h-2));
-          rect.setAttribute("fill", seg[1]);
-          svg.appendChild(rect);
-          acc += seg[0];
-        });
-      });
-      var hit = document.createElementNS(svg.namespaceURI,"rect");
-      hit.setAttribute("x", left+i*slot); hit.setAttribute("y", top);
-      hit.setAttribute("width", slot); hit.setAttribute("height", H-top-bottom);
-      hit.setAttribute("fill","transparent");
-      var lines = rows.map(function(r){
-        return r[1]+" "+r[3]+" of "+r[2]+" reused";
-      }).join("<br>");
-      hit.addEventListener("pointermove", function(e){
-        showTip("<b>"+b+"</b><br>"+lines, e.clientX, e.clientY);
-      });
-      hit.addEventListener("pointerleave", hideTip);
-      svg.appendChild(hit);
-      var t = document.createElementNS(svg.namespaceURI,"text");
-      t.setAttribute("x", x+bw/2); t.setAttribute("y", H-8);
-      t.setAttribute("text-anchor","middle");
-      t.setAttribute("fill","currentColor");
-      t.setAttribute("font-size","11");
-      t.setAttribute("font-family","Inter, sans-serif");
-      t.textContent = b.replace("Bench","").replace("World","W.");
-      svg.appendChild(t);
-    });
-    return svg;
-  }
-  $("reuse-chart").appendChild(reuseSVG());
-
-  /* boundary: two panels */
-  function boundSVG(){
-    var streams = [
-      {name:"ScienceWorld", unit:"%", pts:[[0,83.9],[200,92.7],[1000,93.4]], xmax:1000},
-      {name:"AppWorld", unit:"%", pts:[[0,86.1],[75,92.1]], xmax:147, band:[75,147,90.3,92.1], bandNote:"stays within 90.3–92.1 up to 147 tasks"},
-      {name:"PAST-Bench", unit:"", pts:[[0,51.7],[100,58.5],[204,59.5]], xmax:204}
-    ];
-    var W = 760, panelH = 132, gap = 18, left = 44, right = 16;
-    var H = streams.length*panelH + (streams.length-1)*gap;
-    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    svg.setAttribute("class","chart");
-    svg.setAttribute("role","img");
-    svg.setAttribute("aria-label","Three panels of frozen score against tasks of evolution. The score rises early and flattens.");
-    streams.forEach(function(s, i){
-      var y0 = i*(panelH+gap);
-      var plotTop = y0+22, plotBot = y0+panelH-22, plotH = plotBot-plotTop;
-      var title = document.createElementNS(svg.namespaceURI,"text");
-      title.setAttribute("x", left); title.setAttribute("y", y0+14);
-      title.setAttribute("fill","currentColor"); title.setAttribute("font-size","13");
-      title.setAttribute("font-family","Inter, sans-serif"); title.setAttribute("font-weight","650");
-      title.textContent = s.name;
-      svg.appendChild(title);
-      var min = Math.min.apply(null, s.pts.map(function(p){return p[1];})) - 3;
-      var max = Math.max.apply(null, s.pts.map(function(p){return p[1];})) + 2;
-      function X(t){ return left + (t/s.xmax)*(W-left-right); }
-      function Y(v){ return plotBot - ((v-min)/(max-min))*plotH; }
-      if(s.band){
-        var br = document.createElementNS(svg.namespaceURI,"rect");
-        br.setAttribute("x", X(s.band[0])); br.setAttribute("width", X(s.band[1])-X(s.band[0]));
-        br.setAttribute("y", Y(s.band[3])); br.setAttribute("height", Y(s.band[2])-Y(s.band[3]));
-        br.setAttribute("fill","#1baf7a"); br.setAttribute("opacity","0.16");
-        svg.appendChild(br);
-        var bt = document.createElementNS(svg.namespaceURI,"text");
-        bt.setAttribute("x", X(s.band[1])-6); bt.setAttribute("y", Y(s.band[2])+14);
-        bt.setAttribute("text-anchor","end"); bt.setAttribute("fill","currentColor");
-        bt.setAttribute("font-size","11"); bt.setAttribute("opacity","0.75");
-        bt.setAttribute("font-family","Inter, sans-serif");
-        bt.textContent = s.bandNote;
-        svg.appendChild(bt);
-      }
-      var d = s.pts.map(function(p,k){ return (k?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
-      var path = document.createElementNS(svg.namespaceURI,"path");
-      path.setAttribute("d", d); path.setAttribute("fill","none");
-      path.setAttribute("stroke","#1baf7a"); path.setAttribute("stroke-width","2");
-      path.setAttribute("stroke-linecap","round"); path.setAttribute("stroke-linejoin","round");
-      svg.appendChild(path);
-      s.pts.forEach(function(p, k){
-        var c = document.createElementNS(svg.namespaceURI,"circle");
-        c.setAttribute("cx", X(p[0])); c.setAttribute("cy", Y(p[1]));
-        c.setAttribute("r", 4.5); c.setAttribute("fill","#1baf7a");
-        c.setAttribute("stroke","var(--card)"); c.setAttribute("stroke-width","2");
-        svg.appendChild(c);
-        if(k===s.pts.length-1 || k===0){
-          var t = document.createElementNS(svg.namespaceURI,"text");
-          t.setAttribute("x", X(p[0]) + (k===0?8:-8));
-          t.setAttribute("y", Y(p[1])-8);
-          t.setAttribute("text-anchor", k===0?"start":"end");
-          t.setAttribute("fill","currentColor"); t.setAttribute("font-size","11");
-          t.setAttribute("font-family","Inter, sans-serif");
-          t.textContent = s.unit==="%" ? p[1].toFixed(1) : (p[1]/100).toFixed(3);
-          svg.appendChild(t);
-        }
-        var hit = document.createElementNS(svg.namespaceURI,"circle");
-        hit.setAttribute("cx", X(p[0])); hit.setAttribute("cy", Y(p[1]));
-        hit.setAttribute("r", 14); hit.setAttribute("fill","transparent");
-        var shown = s.unit==="%" ? p[1].toFixed(1)+"%" : (p[1]/100).toFixed(3);
-        hit.addEventListener("pointermove", function(e){
-          showTip("<b>"+shown+"</b><br>"+s.name+", after "+p[0]+(s.name==="ScienceWorld"?" variations":" tasks"), e.clientX, e.clientY);
-        });
-        hit.addEventListener("pointerleave", hideTip);
-        svg.appendChild(hit);
-      });
-      var axis = document.createElementNS(svg.namespaceURI,"text");
-      axis.setAttribute("x", W-right); axis.setAttribute("y", plotBot+16);
-      axis.setAttribute("text-anchor","end"); axis.setAttribute("fill","currentColor");
-      axis.setAttribute("font-size","11"); axis.setAttribute("opacity","0.6");
-      axis.setAttribute("font-family","Inter, sans-serif");
-      axis.textContent = s.xmax + (s.name==="ScienceWorld" ? " variations" : " tasks");
-      svg.appendChild(axis);
-    });
-    return svg;
-  }
-  $("bound-chart").appendChild(boundSVG());
-
-  /* growth — data inlined from the paper figure source */
+  /* governance growth */
   var UNG = [[0,0],[1,3],[2,4],[3,6],[5,8],[6,10],[7,15],[8,25],[9,29],[10,30],[11,37],[13,41],[14,47],[17,53],[18,54],[20,62],[21,65],[23,69],[24,70],[25,72],[26,76],[27,79],[28,94],[29,100],[30,103],[32,107],[33,108],[35,112],[36,113],[37,115],[38,118],[40,120],[41,122],[42,125],[43,130],[44,131],[46,135],[48,137],[49,140],[50,141],[52,145],[53,148],[57,152],[58,155],[59,157],[62,160],[65,166],[69,170],[70,172],[72,174],[74,178],[75,182],[76,185],[78,189],[79,190],[80,193],[81,194],[82,196],[83,200],[84,201],[85,206],[87,208],[88,212],[90,216],[94,220],[95,224],[96,225],[98,229],[99,230],[102,236],[103,237],[104,241],[107,244],[109,248],[110,252],[111,257],[112,258],[113,263],[114,264],[115,268],[116,270],[118,272],[121,278],[123,280],[124,282],[128,286],[129,288],[130,289],[131,296],[132,298],[133,303],[134,305],[136,307],[137,309],[138,310],[139,315],[141,319],[142,320],[143,322],[145,324],[147,328]];
   var GOV = [[0,10],[1,15],[2,15],[3,16],[6,16],[7,17],[8,17],[9,18],[10,18],[11,20],[24,20],[25,21],[28,21],[30,23],[31,25],[32,26],[33,28],[34,29],[35,31],[36,31],[37,34],[38,35],[42,35],[43,36],[44,36],[45,37],[46,37],[47,38],[48,38],[50,40],[54,40],[55,41],[56,41],[57,42],[59,42],[60,43],[61,42],[76,42],[77,43],[81,43],[82,44],[83,46],[102,46],[103,47],[104,47],[105,50],[108,50],[109,51],[114,51],[115,53],[116,54],[117,54],[118,55],[119,55],[120,57],[121,58],[124,58],[125,59],[127,59],[128,61],[135,61],[136,62],[140,62],[141,63],[144,63],[145,64],[147,64]];
-
   function drawGrowth(){
-    var host = $("growth-chart");
-    host.innerHTML = "";
-    var W = 760, H = 280, left = 40, right = 16, top = 12, bottom = 28;
-    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    svg.setAttribute("class","chart");
-    svg.setAttribute("role","img");
-    svg.setAttribute("aria-label","Line chart of evolved memory count. Ungoverned reaches 328. Governed levels off at 64.");
-    var xmax = 147, ymax = 360;
+    var host = $("growth-chart"); host.innerHTML = "";
+    var W=720, H=300, left=40, right=56, top=14, bottom=30;
+    var svg = el("svg",{viewBox:"0 0 "+W+" "+H, class:"chart", role:"img",
+      "aria-label":"Memory count over 147 tasks. Write-only reaches 328. Governed levels off at 64."});
+    var xmax=147, ymax=360;
     function X(t){ return left + (t/xmax)*(W-left-right); }
     function Y(v){ return top + (1-v/ymax)*(H-top-bottom); }
-    [90,180,270,360].forEach(function(g){
-      var l = document.createElementNS(svg.namespaceURI,"line");
-      l.setAttribute("x1", left); l.setAttribute("x2", W-right);
-      l.setAttribute("y1", Y(g)); l.setAttribute("y2", Y(g));
-      l.setAttribute("stroke","currentColor"); l.setAttribute("stroke-opacity","0.12");
-      svg.appendChild(l);
+    [0,90,180,270,360].forEach(function(g){
+      svg.appendChild(el("line",{x1:left, x2:W-right, y1:Y(g), y2:Y(g),
+        stroke:"currentColor","stroke-opacity":g===0?"0.25":"0.08"}));
+      var t = el("text",{x:left-8, y:Y(g)+4, "text-anchor":"end", fill:"currentColor",
+        "font-size":"10.5", opacity:"0.5"}); t.textContent = g; svg.appendChild(t);
     });
-    function poly(pts, color){
+    function poly(pts,color,label,dy){
       var d = pts.map(function(p,k){ return (k?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
-      var path = document.createElementNS(svg.namespaceURI,"path");
-      path.setAttribute("d", d); path.setAttribute("fill","none");
-      path.setAttribute("stroke", color); path.setAttribute("stroke-width","2");
-      path.setAttribute("stroke-linejoin","round"); path.setAttribute("stroke-linecap","round");
-      svg.appendChild(path);
+      svg.appendChild(el("path",{d:d, fill:"none", stroke:color, "stroke-width":"2.5",
+        "stroke-linejoin":"round","stroke-linecap":"round"}));
       var last = pts[pts.length-1];
-      var c = document.createElementNS(svg.namespaceURI,"circle");
-      c.setAttribute("cx", X(last[0])); c.setAttribute("cy", Y(last[1]));
-      c.setAttribute("r","4.5"); c.setAttribute("fill", color);
-      c.setAttribute("stroke","var(--card)"); c.setAttribute("stroke-width","2");
-      svg.appendChild(c);
-      var t = document.createElementNS(svg.namespaceURI,"text");
-      t.setAttribute("x", X(last[0])-8); t.setAttribute("y", Y(last[1])-8);
-      t.setAttribute("text-anchor","end"); t.setAttribute("fill","currentColor");
-      t.setAttribute("font-size","12"); t.setAttribute("font-family","Inter, sans-serif");
-      t.setAttribute("font-weight","650");
-      t.textContent = Math.round(last[1]);
-      svg.appendChild(t);
+      svg.appendChild(el("circle",{cx:X(last[0]), cy:Y(last[1]), r:"5", fill:color, stroke:CARD, "stroke-width":"2.5"}));
+      var t = el("text",{x:X(last[0])+10, y:Y(last[1])+(dy||4), fill:color, "font-size":"14","font-weight":"700"});
+      t.textContent = Math.round(last[1]); svg.appendChild(t);
     }
-    poly(UNG, "#2f62a8");
-    poly(GOV, "#b4453f");
-    var hit = document.createElementNS(svg.namespaceURI,"rect");
-    hit.setAttribute("x", left); hit.setAttribute("y", top);
-    hit.setAttribute("width", W-left-right); hit.setAttribute("height", H-top-bottom);
-    hit.setAttribute("fill","transparent");
+    poly(UNG, BASE);
+    poly(GOV, BRAND);
+    var hit = el("rect",{x:left, y:top, width:W-left-right, height:H-top-bottom, fill:"transparent"});
     hit.addEventListener("pointermove", function(e){
       var rect = svg.getBoundingClientRect();
-      var t = ((e.clientX-rect.left)/rect.width*W - left) / (W-left-right) * xmax;
-      t = Math.max(0, Math.min(xmax, t));
-      function at(pts){
-        var best = pts[0];
-        pts.forEach(function(p){ if(Math.abs(p[0]-t)<Math.abs(best[0]-t)) best = p; });
-        return best;
-      }
-      var u = at(UNG), g = at(GOV);
-      showTip("<b>task "+Math.round(t)+"</b><br>Ungoverned "+Math.round(u[1])+"<br>Governed "+Math.round(g[1]), e.clientX, e.clientY);
+      var t = ((e.clientX-rect.left)/rect.width*W - left)/(W-left-right)*xmax;
+      t = Math.max(0, Math.min(xmax,t));
+      function at(pts){ var b=pts[0]; pts.forEach(function(p){ if(Math.abs(p[0]-t)<Math.abs(b[0]-t)) b=p; }); return b; }
+      var u=at(UNG), g=at(GOV);
+      showTip("<b>Task "+Math.round(t)+"</b><br>Write only: "+Math.round(u[1])+" memories<br>Governed: "+Math.round(g[1])+" memories", e.clientX, e.clientY);
     });
     hit.addEventListener("pointerleave", hideTip);
     svg.appendChild(hit);
-    var ax = document.createElementNS(svg.namespaceURI,"text");
-    ax.setAttribute("x", W-right); ax.setAttribute("y", H-6);
-    ax.setAttribute("text-anchor","end"); ax.setAttribute("fill","currentColor");
-    ax.setAttribute("opacity","0.6"); ax.setAttribute("font-size","11");
-    ax.setAttribute("font-family","Inter, sans-serif");
-    ax.textContent = "147 tasks";
-    svg.appendChild(ax);
+    var ax = el("text",{x:W-right, y:H-8, "text-anchor":"end", fill:"currentColor", opacity:"0.55", "font-size":"11"});
+    ax.textContent = "147 tasks"; svg.appendChild(ax);
     host.appendChild(svg);
   }
   drawGrowth();
+
+  /* governance payoff bars */
+  function fillGov(){
+    var set = [
+      ["dup-a", 48.8, 51, BASE], ["dup-b", 3.2, 51, BRAND],
+      ["cmp-a", 88.7, 100, BASE], ["cmp-b", 90.7, 100, BRAND]
+    ];
+    set.forEach(function(s){
+      var e = $(s[0]); if(!e) return;
+      e.style.width = (s[1]/s[2]*100)+"%";
+      e.style.background = s[3];
+    });
+  }
+  fillGov();
+
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if(mq.addEventListener) mq.addEventListener("change", function(){
+    BRAND=css("--brand"); BASE=css("--base"); CARD=css("--card"); drawGrowth(); fillGov();
+  });
 })();
 </script>
 </body>
